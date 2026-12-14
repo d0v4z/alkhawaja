@@ -86,8 +86,6 @@ INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed & Burj H
     </div>
     <div class="hv">
       <div class="card"><video src="vid/hero.mp4" poster="vid/hero.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-      <div class="stk a" data-en="Made fresh<small>in front of you</small>" data-ar="طازة<small>قدّامك</small>">Made fresh<small>in front of you</small></div>
-      <div class="stk b" data-en="8 or 12 pcs<small>from 250K L.L</small>" data-ar="٨ أو ١٢ قطعة<small>من 250K ل.ل</small>">8 or 12 pcs<small>from 250K L.L</small></div>
     </div>
   </div>
 </section>
@@ -118,10 +116,10 @@ INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed & Burj H
 <section class="sec">
   <div class="wrap">
     <div class="panel rv">
-      <div class="v"><video src="vid/crowd.mp4" poster="vid/crowd.jpg" muted loop playsinline preload="none"></video><span class="live"><i></i>{L("Al Khawaja opening", "افتتاح الخواجة")}</span></div>
+      <div class="v"><video src="vid/crowd.mp4" poster="vid/crowd.jpg" muted loop playsinline preload="none"></video><span class="live"><i></i>{L("The Khawaja Family", "عيلة الخواجة")}</span></div>
       <div class="in">
-        <span class="k" style="color:#ffc2e6" data-en="The Khawaja crowd" data-ar="جمهور الخواجة">The Khawaja crowd</span>
-        <h2 class="h2" data-en="When we open, the street shows up." data-ar="لمّا منفتح، الشارع كلّو بيجي.">When we open, the street shows up.</h2>
+        <span class="k" style="color:#ffc2e6" data-en="The Khawaja Family" data-ar="عيلة الخواجة">The Khawaja Family</span>
+        <h2 class="h2" data-en="Join the Khawaja Family." data-ar="صير من عيلة الخواجة.">Join the Khawaja Family.</h2>
         <div class="stats">
           <div><b data-count="279" data-suf="K">279K</b><span>{L("on TikTok", "على تيك توك")}</span></div>
           <div><b data-count="1.8" data-suf="M">1.8M</b><span>{L("TikTok likes", "لايك على تيك توك")}</span></div>
