@@ -77,7 +77,7 @@ INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed & Burj H
       <div class="annc" data-lv-annc hidden></div>
       <span class="chip"><i></i>{L("Bir el Abed · Burj Hammoud", "بئر العبد · برج حمود")}</span>
       <h1 class="h1" data-en="Crêpes &amp; mini pancakes, <em>loaded.</em>" data-ar="كريب وميني بانكيك، <em>معبّايين للآخر.</em>">Crêpes &amp; mini pancakes, <em>loaded.</em></h1>
-      <p class="meta" data-en="279K on TikTok · Made fresh in front of you · From 250K L.L" data-ar="279K على تيك توك · منحضّرها قدّامك · من 250K ل.ل">279K on TikTok · Made fresh in front of you · From 250K L.L</p>
+      <p class="meta" data-en="279K on TikTok · Made fresh in front of you · From 250,000 LBP ($2.79)" data-ar="279K على تيك توك · منحضّرها قدّامك · من 250,000 ل.ل ($2.79)">279K on TikTok · Made fresh in front of you · From 250,000 LBP ($2.79)</p>
       <div class="cta">
         <a class="btn btn-w" href="menu.html" data-en="Start your order" data-ar="ابدأ طلبك">Start your order</a>
         <a class="btn btn-ln" href="#picks" data-en="See what's good →" data-ar="شو الطيّب ←">See what's good →</a>
@@ -151,7 +151,7 @@ MENU = head("Menu & Prices | Al Khawaja · Crêpes & Mini Pancakes",
     <div class="annc" data-lv-annc hidden style="background:var(--pu3)"></div>
     <span class="k" data-en="Menu &amp; prices" data-ar="المنيو والأسعار">Menu &amp; prices</span>
     <h1 data-en="The menu" data-ar="المنيو">The menu</h1>
-    <p data-en="Pick a size, tap add, then send your order on WhatsApp. Prices in thousands of L.L (350K = 350,000 L.L)." data-ar="اختار الحجم، كبوس زيد، وابعت طلبك عالواتساب. الأسعار بالألف ليرة (350K = ٣٥٠٬٠٠٠ ل.ل).">Pick a size, tap add, then send your order on WhatsApp. Prices in thousands of L.L (350K = 350,000 L.L).</p>
+    <p data-en="Pick a size, tap add, then send your order on WhatsApp. Prices in LBP, with the dollar price under each one." data-ar="اختار الحجم، كبوس زيد، وابعت طلبك عالواتساب. الأسعار بالليرة، والسعر بالدولار تحت كل واحد.">Pick a size, tap add, then send your order on WhatsApp. Prices in LBP, with the dollar price under each one.</p>
   </div>
   <nav class="tabs" id="tabs"></nav>
   <div id="mlist"></div>

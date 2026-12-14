@@ -16,7 +16,7 @@
 /* Al Khawaja admin settings. Prices are in thousands of L.L (350 = 350,000 L.L), like their menu. */
 window.ADMIN = {
   site: 'khawaja', name: 'Al Khawaja', color: '#c2187a', logo: '/img/badge.png', base: '/', siteUrl: '/',
-  cur: 'thousand L.L, e.g. 350 = 350,000', money: function (n) { return Number(n).toLocaleString('en-US') + 'K'; },
+  cur: 'thousands of LBP: type 350 for 350,000 LBP', money: function (n) { return Math.round(Number(n) * 1000).toLocaleString('en-US') + ' LBP'; },
   badges: [['', 'None'], ['new', 'New']],
   seed: function () { return JSON.parse(JSON.stringify(window.KH)); }
 };

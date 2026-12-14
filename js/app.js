@@ -11,7 +11,7 @@
   var T = {
     add: ["Add", "زيد"], ask: ["Price on WhatsApp", "السعر عالواتساب"], sold: ["Sold out", "خلصت"], from: ["from", "من"],
     items: ["items", "أصناف"], item: ["item", "صنف"], view: ["View order", "شوف الطلب"], added: ["Added: ", "انضاف: "],
-    total: ["Total", "المجموع"], ll: ["L.L", "ل.ل"], best: ["Best seller", "الأكثر طلب"], isnew: ["New", "جديد"],
+    total: ["Total", "المجموع"], ll: ["LBP", "ل.ل"], best: ["Best seller", "الأكثر طلب"], isnew: ["New", "جديد"],
     hi: ["Hi Al Khawaja! I'd like to order:", "مرحبا الخواجة! بدي اطلب:"], name: ["Name", "الاسم"], branch: ["Branch", "الفرع"],
     pickup: ["Pickup", "استلام"], delivery: ["Delivery", "توصيل"], addr: ["Address", "العنوان"], notes: ["Notes", "ملاحظات"],
     needName: ["Please add your name.", "زيد اسمك لو سمحت."], needAddr: ["Please add your address for delivery.", "زيد عنوانك للتوصيل."],
@@ -28,9 +28,12 @@
     render();
   }
 
-  /* ---------- money: prices are in thousands of L.L ---------- */
-  function fmt(n) { return n == null || n === "" ? t("ask") : Number(n).toLocaleString("en-US") + "K"; }
-  function fmtLL(n) { return n == null || n === "" ? t("ask") : fmt(n) + " " + t("ll"); }
+  /* ---------- money: prices are saved in thousands of LBP (350 = 350,000 LBP) ---------- */
+  function rate() { return +(D.info && D.info.rate) || 89500; }
+  function lbp(n) { return Math.round(Number(n) * 1000).toLocaleString("en-US"); }
+  function usd(n) { return "$" + (Number(n) * 1000 / rate()).toFixed(2); }
+  function fmt(n) { return n == null || n === "" ? t("ask") : lbp(n) + " " + t("ll"); }
+  function fmtLL(n) { return n == null || n === "" ? t("ask") : lbp(n) + " " + t("ll") + " (" + usd(n) + ")"; }
   if (window.LIVE) {
     window.LIVE.money = fmtLL;
     window.LIVE.offerBtn = function (o) {
@@ -79,7 +82,7 @@
   /* ---------- rendering ---------- */
   var sel = {};
   function selOf(it) { var i = sel[it.id] || 0; return it.opts && it.opts[i] ? i : 0; }
-  function priceHTML(n) { return n == null || n === "" ? '<span class="pr ask">' + t("ask") + "</span>" : '<span class="pr">' + fmt(n) + "<small>" + t("ll") + "</small></span>"; }
+  function priceHTML(n) { return n == null || n === "" ? '<span class="pr ask">' + t("ask") + "</span>" : '<span class="pr">' + lbp(n) + "<small>" + t("ll") + "</small><em>" + usd(n) + "</em></span>"; }
   /* items without a photo get a tile in their flavour's colour (no fake photos) */
   var FL = [["nutella", "#7a4329", "#3f1f12"], ["kinder", "#f26b2a", "#9c3712"], ["pistachio", "#8db255", "#4d6e25"], ["lotus", "#d0904c", "#8a5320"],
     ["dubai", "#9bb45d", "#5b3a22"], ["white", "#d8bf97", "#94744a"], ["fruit", "#ee4b6a", "#a3203d"], ["cookie", "#b98245", "#6d4320"],
@@ -100,7 +103,9 @@
   function picks() {
     var box = $("#picks-list"); if (!box) return;
     var list = D.menu.filter(function (i) { return i.img && !i.soldout; });
-    var flagged = list.filter(function (i) { return i.best; }); if (flagged.length >= 2) list = flagged;
+    var flagged = list.filter(function (i) { return i.best; });
+    if (flagged.length >= 2) list = flagged;
+    else { var P = window.KH_PICKS || []; var pk = P.map(function (id) { return byId[id]; }).filter(function (i) { return i && !i.soldout; }); if (pk.length >= 2) list = pk; }
     box.innerHTML = list.slice(0, 4).map(card).join("") || "";
   }
   function catCards() {
@@ -123,7 +128,7 @@
       return '<section class="mcat" id="' + esc(c.id) + '"><h2>' + esc(tx(c)) + "<sup>" + its.length + "</sup></h2>" +
         (hasOpts ? '<p class="note">' + (lang === "ar" ? "٨ أو ١٢ قطعة، اختار الحجم." : "8 or 12 pieces, pick your size.") + "</p>" : '<p class="note"></p>') +
         '<div class="grid">' + its.map(card).join("") + "</div></section>";
-    }).join("") + '<p class="pnote">' + (lang === "ar" ? "الأسعار بالألف ليرة لبنانية." : "Prices in thousands of Lebanese pounds.") + "</p>";
+    }).join("") + '<p class="pnote">' + (lang === "ar" ? "الأسعار بالليرة اللبنانية، والدولار على سعر " + rate().toLocaleString("en-US") + " ل.ل." : "Prices in Lebanese pounds. Dollar prices at " + rate().toLocaleString("en-US") + " LBP per $1.") + "</p>";
     spy();
   }
   function paintQty(only) {
@@ -137,11 +142,12 @@
     var box = $("#tlist"); if (!box) return;
     box.innerHTML = D.cats.filter(function (c) { return D.menu.some(function (i) { return i.cat === c.id; }); }).map(function (c) {
       return "<h2>" + esc(tx(c)) + "</h2>" + D.menu.filter(function (i) { return i.cat === c.id; }).map(function (it) {
-        var pr = it.opts && it.opts.length ? it.opts.map(function (o) { return "<small>" + esc(tx(o)) + "</small> " + fmt(o.price); }).join("<br>") : fmt(it.price);
+        var one = function (v) { return v == null ? t("ask") : fmt(v) + " <small>· " + usd(v) + "</small>"; };
+        var pr = it.opts && it.opts.length ? it.opts.map(function (o) { return "<small>" + esc(tx(o)) + "</small> " + one(o.price); }).join("<br>") : one(it.price);
         return '<div class="row' + (it.soldout ? " out" : "") + '"><div><b>' + esc(tx(it.name)) + "</b>" + (tx(it.desc) ? "<small>" + esc(tx(it.desc)) + "</small>" : "") +
           (it.soldout ? "<small>" + t("sold") + "</small>" : "") + '</div><div class="pr">' + pr + "</div></div>";
       }).join("");
-    }).join("") + '<p class="pnote">' + (lang === "ar" ? "الأسعار بالألف ليرة لبنانية (350K = ٣٥٠٬٠٠٠ ل.ل)." : "Prices in thousands of Lebanese pounds (350K = 350,000 L.L).") + "</p>";
+    }).join("") + '<p class="pnote">' + (lang === "ar" ? "الأسعار بالليرة اللبنانية، والدولار على سعر " + rate().toLocaleString("en-US") + " ل.ل." : "Prices in Lebanese pounds. Dollar prices at " + rate().toLocaleString("en-US") + " LBP per $1.") + "</p>";
     var b = branches().filter(function (x) { return x.id === new URLSearchParams(location.search).get("b"); })[0];
     var bn = $("#tbranch"); if (bn) bn.textContent = b ? tx(b.name) : "";
   }
@@ -169,11 +175,11 @@
     else box.innerHTML = cart.map(function (l, i) {
       var it = byId[l.id], p = priceOf(it, l.o);
       var th = it.img ? '<div class="t"><img src="' + esc(it.img) + '" alt=""></div>' : '<div class="t no"><img src="img/mark-pu.png" alt=""></div>';
-      return '<div class="line">' + th + '<div class="n"><b>' + esc(tx(it.name)) + "</b><small>" + (l.o >= 0 ? esc(tx(it.opts[l.o])) + " · " : "") + fmt(p) + '</small></div>' +
+      return '<div class="line">' + th + '<div class="n"><b>' + esc(tx(it.name)) + "</b><small>" + (l.o >= 0 ? esc(tx(it.opts[l.o])) + " · " : "") + fmt(p) + " · " + usd(p) + '</small></div>' +
         '<div class="qty"><button data-q="' + i + '" data-d="-1" aria-label="-">−</button><span>' + l.q + '</span><button data-q="' + i + '" data-d="1" aria-label="+">+</button></div>' +
-        '<div class="p">' + (p ? fmt(p * l.q) : "—") + "</div></div>";
+        '<div class="p">' + (p ? lbp(p * l.q) + "<small>" + usd(p * l.q) + "</small>" : "—") + "</div></div>";
     }).join("");
-    var tt = $("#total"); if (tt) tt.textContent = fmtLL(total());
+    var tt = $("#total"); if (tt) tt.innerHTML = fmt(total()) + "<small>" + usd(total()) + "</small>";
     var bs = $("#bsel"); if (bs && !bs.children.length) bs.innerHTML = branches().map(function (b, i) {
       return '<label><input type="radio" name="branch" value="' + esc(b.id) + '"' + (i === 0 ? " checked" : "") + "><span>" + esc(tx(b.name)) + "<small>" + esc(tx(b.where)) + "</small></span></label>";
     }).join("");
