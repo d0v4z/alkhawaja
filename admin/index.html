@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Admin · Al Khawaja</title>
+<link rel="icon" href="/img/badge.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/js/data.js"></script>
+<script>
+/* Al Khawaja admin settings. Prices are in thousands of L.L (350 = 350,000 L.L), like their menu. */
+window.ADMIN = {
+  site: 'khawaja', name: 'Al Khawaja', color: '#c2187a', logo: '/img/badge.png', base: '/', siteUrl: '/',
+  cur: 'thousand L.L, e.g. 350 = 350,000', money: function (n) { return Number(n).toLocaleString('en-US') + 'K'; },
+  badges: [['', 'None'], ['new', 'New']],
+  seed: function () { return JSON.parse(JSON.stringify(window.KH)); }
+};
+</script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
