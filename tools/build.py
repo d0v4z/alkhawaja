@@ -32,7 +32,7 @@ def head(title, desc, page, plain=False):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://alkhawaja.vercel.app/img/og.jpg">
+<meta property="og:image" content="https://alkhawaja.me/img/og.jpg">
 <link rel="icon" href="img/badge.png">
 <link rel="preload" href="fonts/rubik-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
