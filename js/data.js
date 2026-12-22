@@ -51,7 +51,10 @@ window.KH = {
       { id: "abed", name: { en: "Bir el Abed", ar: "بئر العبد" }, phone: "81 937521", phone2: "78 729387",
         where: { en: "Opposite Dia Stores", ar: "مقابل ضيا ستورز" }, map: "https://www.google.com/maps/search/?api=1&query=Al+Khawaja+Bir+el+Abed" },
       { id: "bh", name: { en: "Burj Hammoud", ar: "برج حمود" }, phone: "81 002393", phone2: "81 342693",
-        where: { en: "BH Mall", ar: "BH mall" }, map: "https://www.google.com/maps/search/?api=1&query=BH+Mall+Burj+Hammoud" }
+        where: { en: "BH Mall", ar: "BH mall" }, map: "https://www.google.com/maps/search/?api=1&query=BH+Mall+Burj+Hammoud" },
+      // exact address and map pin to add once the owner sends them
+      { id: "hamra", name: { en: "Hamra", ar: "الحمرا" }, phone: "70 716407", phone2: "71 481214",
+        where: { en: "New branch", ar: "فرع جديد" }, map: "" }
     ]
   }
 };

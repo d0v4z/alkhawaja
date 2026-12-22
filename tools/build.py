@@ -20,7 +20,7 @@ TT = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.7 3
 def head(title, desc, page, plain=False):
     nav = "" if plain else '<nav class="nav">' + "".join(f'<a href="{h}"{" class=on" if h.startswith(page) else ""} data-en="{en}" data-ar="{ar}">{en}</a>' for h, en, ar in NAV) + '</nav>'
     tools = '<button class="lang" aria-label="Switch language">عربي</button>' + ("" if plain else f'<a class="cartb" href="order.html" aria-label="Your order">{BAG}<span class="tx" data-en="Your order" data-ar="طلبك">Your order</span><b>0</b></a><button class="burger" aria-label="Menu"><i></i></button>')
-    mob = "" if plain else '<nav class="mob">' + "".join(f'<a href="{h}" data-en="{en}" data-ar="{ar}">{en}</a>' for h, en, ar in MOB) + '<p data-en="Bir el Abed · Burj Hammoud · @al_khawaj" data-ar="بئر العبد · برج حمود · @al_khawaj">Bir el Abed · Burj Hammoud · @al_khawaj</p></nav>'
+    mob = "" if plain else '<nav class="mob">' + "".join(f'<a href="{h}" data-en="{en}" data-ar="{ar}">{en}</a>' for h, en, ar in MOB) + '<p data-en="Bir el Abed · Burj Hammoud · Hamra · @al_khawaj" data-ar="بئر العبد · برج حمود · الحمرا · @al_khawaj">Bir el Abed · Burj Hammoud · Hamra · @al_khawaj</p></nav>'
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -54,7 +54,7 @@ def foot(cbar=False, fab=True, scripts=True):
   <div class="wrap">
     <div><a class="logo" href="index.html"><img src="img/badge.png" alt=""><span>{L("Al Khawaja", "الخواجة")}<small>AL KHAWAJA GROUP</small></span></a>
       <p style="margin-top:14px;max-width:320px" data-en="Crêpes, mini pancakes and cups, made fresh in front of you." data-ar="كريب، ميني بانكيك وكاسات، منحضّرها قدّامك.">Crêpes, mini pancakes and cups, made fresh in front of you.</p></div>
-    <div><b data-en="Visit" data-ar="زورونا">Visit</b><a href="index.html#visit" data-en="Bir el Abed · opposite Dia Stores" data-ar="بئر العبد · مقابل ضيا ستورز">Bir el Abed · opposite Dia Stores</a><a href="index.html#visit" data-en="Burj Hammoud · BH Mall" data-ar="برج حمود · BH mall">Burj Hammoud · BH Mall</a><a href="menu.html" data-en="Menu &amp; prices" data-ar="المنيو والأسعار">Menu &amp; prices</a><a href="inhousemenu.html" data-en="Table menu" data-ar="منيو الطاولة">Table menu</a></div>
+    <div><b data-en="Visit" data-ar="زورونا">Visit</b><a href="index.html#visit" data-en="Bir el Abed · opposite Dia Stores" data-ar="بئر العبد · مقابل ضيا ستورز">Bir el Abed · opposite Dia Stores</a><a href="index.html#visit" data-en="Burj Hammoud · BH Mall" data-ar="برج حمود · BH mall">Burj Hammoud · BH Mall</a><a href="index.html#visit" data-en="Hamra · new branch" data-ar="الحمرا · فرع جديد">Hamra · new branch</a><a href="menu.html" data-en="Menu &amp; prices" data-ar="المنيو والأسعار">Menu &amp; prices</a><a href="inhousemenu.html" data-en="Table menu" data-ar="منيو الطاولة">Table menu</a></div>
     <div><b data-en="Follow" data-ar="تابعونا">Follow</b><a href="https://www.instagram.com/al_khawaj/" target="_blank" rel="noopener">Instagram · @al_khawaj</a><a href="https://www.tiktok.com/@al_khawaja70" target="_blank" rel="noopener">TikTok · @al_khawaja70</a></div>
     <div class="by"><span>© Al Khawaja Group</span><span data-en='Website by <a href="https://yallawebsite.vercel.app" target="_blank" rel="noopener">Yalla Website</a>' data-ar='الموقع من <a href="https://yallawebsite.vercel.app" target="_blank" rel="noopener">Yalla Website</a>'>Website by <a href="https://yallawebsite.vercel.app" target="_blank" rel="noopener">Yalla Website</a></span></div>
   </div>
@@ -68,14 +68,14 @@ def foot(cbar=False, fab=True, scripts=True):
 </html>
 """
 
-INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed & Burj Hammoud",
-             "Crêpes, mini pancakes and cups at Al Khawaja, Bir el Abed and Burj Hammoud. See the menu with prices and order on WhatsApp.", "index") + f"""
+INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed, Burj Hammoud & Hamra",
+             "Crêpes, mini pancakes and cups at Al Khawaja in Bir el Abed, Burj Hammoud and Hamra. See the menu with prices and order on WhatsApp.", "index") + f"""
 <main id="main">
 <section class="hero">
   <div class="wrap">
     <div class="hl">
       <div class="annc" data-lv-annc hidden></div>
-      <span class="chip"><i></i>{L("Bir el Abed · Burj Hammoud", "بئر العبد · برج حمود")}</span>
+      <span class="chip"><i></i>{L("Bir el Abed · Burj Hammoud · Hamra", "بئر العبد · برج حمود · الحمرا")}</span>
       <h1 class="h1" data-en="Crêpes &amp; mini pancakes, <em>loaded.</em>" data-ar="كريب وميني بانكيك، <em>معبّايين للآخر.</em>">Crêpes &amp; mini pancakes, <em>loaded.</em></h1>
       <p class="meta" data-en="279K on TikTok · Made fresh in front of you · From 250,000 LBP ($2.79)" data-ar="279K على تيك توك · منحضّرها قدّامك · من 250,000 ل.ل ($2.79)">279K on TikTok · Made fresh in front of you · From 250,000 LBP ($2.79)</p>
       <div class="cta">
@@ -123,7 +123,7 @@ INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed & Burj H
         <div class="stats">
           <div><b data-count="279" data-suf="K">279K</b><span>{L("on TikTok", "على تيك توك")}</span></div>
           <div><b data-count="1.8" data-suf="M">1.8M</b><span>{L("TikTok likes", "لايك على تيك توك")}</span></div>
-          <div><b data-count="140" data-suf="K">140K</b><span>{L("on Instagram", "على إنستغرام")}</span></div>
+          <div><b data-count="141" data-suf="K">141K</b><span>{L("on Instagram", "على إنستغرام")}</span></div>
         </div>
         <div class="soc"><a href="https://www.tiktok.com/@al_khawaja70" target="_blank" rel="noopener">{TT}TikTok</a><a href="https://www.instagram.com/al_khawaj/" target="_blank" rel="noopener">{IG}Instagram</a></div>
       </div>
@@ -145,7 +145,7 @@ INDEX = head("Al Khawaja | Crêpes, Mini Pancakes & Cups · Bir el Abed & Burj H
 """ + foot()
 
 MENU = head("Menu & Prices | Al Khawaja · Crêpes & Mini Pancakes",
-            "Al Khawaja menu with prices: mini pancakes (8 or 12 pieces), crêpes, cups and special items. Order on WhatsApp from Bir el Abed or Burj Hammoud.", "menu") + """
+            "Al Khawaja menu with prices: mini pancakes (8 or 12 pieces), crêpes, cups and special items. Order on WhatsApp from Bir el Abed, Burj Hammoud or Hamra.", "menu") + """
 <main id="main" class="wrap">
   <div class="ph-top">
     <div class="annc" data-lv-annc hidden style="background:var(--pu3)"></div>
@@ -158,7 +158,7 @@ MENU = head("Menu & Prices | Al Khawaja · Crêpes & Mini Pancakes",
 </main>
 """ + foot(cbar=True)
 
-ORDER = head("Your order | Al Khawaja", "Send your Al Khawaja order on WhatsApp to Bir el Abed or Burj Hammoud.", "order") + f"""
+ORDER = head("Your order | Al Khawaja", "Send your Al Khawaja order on WhatsApp to Bir el Abed, Burj Hammoud or Hamra.", "order") + f"""
 <main id="main" class="wrap">
   <div class="ph-top"><span class="k" data-en="Checkout" data-ar="الطلب">Checkout</span><h1 data-en="Your order" data-ar="طلبك">Your order</h1></div>
   <form class="ord" id="oform" novalidate>

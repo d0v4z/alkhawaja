@@ -224,7 +224,8 @@ html[dir=rtl] .cat:hover .ar{transform:scaleX(-1) rotate(-45deg)}
 .craving .cta{margin-top:0;position:relative}
 @media(min-width:900px){.craving .cta{justify-content:flex-end}}
 .br{display:grid;gap:12px;margin-top:14px}
-@media(min-width:800px){.br{grid-template-columns:1fr 1fr}}
+@media(min-width:800px){.br{grid-template-columns:1fr 1fr}.br>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:1080px){.br{grid-template-columns:repeat(3,1fr)}.br>:last-child:nth-child(odd){grid-column:auto}}
 .bc{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
 .bc .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--pu3);color:var(--pu);display:grid;place-items:center}
 .bc .ic svg{width:22px;height:22px}
@@ -314,6 +315,7 @@ html[lang=ar] .ph-top h1{letter-spacing:0;line-height:1.2}
 .fld input:focus,.fld textarea:focus{outline:2px solid var(--pu);border-color:transparent;background:#fff}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg label{position:relative;cursor:pointer}
+#bsel>:last-child:nth-child(odd){grid-column:1/-1}
 .seg input{position:absolute;opacity:0}
 .seg span{display:flex;flex-direction:column;gap:2px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;transition:border-color .2s,background .2s}
 .seg span small{color:var(--mu);font-weight:500;font-size:13px}
