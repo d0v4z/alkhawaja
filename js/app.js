@@ -15,6 +15,7 @@
     hi: ["Hi Al Khawaja! I'd like to order:", "مرحبا الخواجة! بدي اطلب:"], name: ["Name", "الاسم"], branch: ["Branch", "الفرع"],
     pickup: ["Pickup", "استلام"], delivery: ["Delivery", "توصيل"], addr: ["Address", "العنوان"], notes: ["Notes", "ملاحظات"],
     needName: ["Please add your name.", "زيد اسمك لو سمحت."], needAddr: ["Please add your address for delivery.", "زيد عنوانك للتوصيل."],
+    pickQ: ["Which number do you want to order from?", "من أي رقم بدّك تطلب؟"], pickW: ["Which number do you want to message?", "لأي رقم بدّك تبعت؟"], pickS: ["They all reach this branch. Pick one and WhatsApp opens with your message ready.", "كلّن للفرع نفسه. نقّي رقم والواتساب بيفتح ورسالتك جاهزة."], pickA: ["Pick the branch and number closest to you.", "نقّي الفرع والرقم الأقرب إلك."], close: ["Close", "سكّر"],
     needItems: ["Your order is empty.", "طلبك فاضي."], waOrder: ["Order type", "نوع الطلب"], kfmt: ["K", "K"]
   };
   function t(k) { return T[k] ? T[k][lang === "ar" ? 1 : 0] : k; }
@@ -37,7 +38,7 @@
   if (window.LIVE) {
     window.LIVE.money = fmtLL;
     window.LIVE.offerBtn = function (o) {
-      if (o.price == null || o.price === "") return '<a class="lv-wa" data-wa target="_blank" rel="noopener" href="' + waLink(branches()[0], t("hi") + " " + (o.title.en || "")) + '">' + (lang === "ar" ? "اطلب عالواتساب" : "Order on WhatsApp") + "</a>";
+      if (o.price == null || o.price === "") return '<button class="lv-wa" type="button" data-pick="" data-msg="' + esc(t("hi") + " " + (o.title.en || "")) + '">' + (lang === "ar" ? "اطلب عالواتساب" : "Order on WhatsApp") + "</button>";
       return '<button class="lv-add" data-add="offer-' + esc(o.id) + '" data-o="-1">+ ' + t("add") + "</button>";
     };
   }
@@ -75,9 +76,29 @@
 
   /* ---------- branches and WhatsApp ---------- */
   function branches() { return (D.info && D.info.branches) || []; }
-  function waNum(b) { var d = String(b.phone || "").replace(/\D/g, ""); return d.length <= 8 ? "961" + d : d; }
-  function waLink(b, msg) { return "https://wa.me/" + waNum(b) + (msg ? "?text=" + encodeURIComponent(msg) : ""); }
-  function telLink(p) { var d = String(p || "").replace(/\D/g, ""); return "tel:+" + (d.length <= 8 ? "961" + d : d); }
+  /* every number of a branch: the admin saves them in "phones", older data has phone and phone2 */
+  function phones(b) { return (Array.isArray(b.phones) ? b.phones : [b.phone, b.phone2]).filter(Boolean); }
+  function digits(p) { var d = String(p || "").replace(/\D/g, "").replace(/^00/, ""); return d.length <= 8 ? "961" + d.replace(/^0/, "") : d; }
+  function waLink(p, msg) { return "https://wa.me/" + digits(p) + (msg ? "?text=" + encodeURIComponent(msg) : ""); }
+  function telLink(p) { return "tel:+" + digits(p); }
+
+  /* pop-up: the customer picks which number gets the message */
+  var dlg = null;
+  function shutPick() { if (!dlg || !dlg.open || dlg.classList.contains("out")) return; dlg.classList.add("out"); setTimeout(function () { dlg.classList.remove("out"); dlg.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); }
+  function pick(list, msg, order) {
+    list = list.filter(function (b) { return phones(b).length; }); if (!list.length) return;
+    var one = list.length === 1;
+    if (one && phones(list[0]).length === 1) { window.open(waLink(phones(list[0])[0], msg), "_blank"); return; }
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.className = "pick"; dlg.setAttribute("aria-labelledby", "pickh"); document.body.appendChild(dlg);
+      dlg.addEventListener("cancel", function (e) { e.preventDefault(); shutPick(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest(".px")) shutPick(); var a = e.target.closest("a"); if (a) { track("number_picked", { branch: a.getAttribute("data-b") }); setTimeout(shutPick, 250); } });
+    }
+    var n = 0;
+    dlg.innerHTML = '<div class="pin"><button class="px" type="button" aria-label="' + t("close") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="pickh">' + t(order ? "pickQ" : "pickW") + "</h2><p>" + t(one ? "pickS" : "pickA") + "</p>" +
+      list.map(function (b) { return '<div class="pb"><b>' + esc(tx(b.name)) + "</b>" + phones(b).map(function (p) { return '<a style="--i:' + n++ + '" target="_blank" rel="noopener" data-wa data-b="' + esc(b.id) + '" href="' + waLink(p, msg) + '">' + WA_SVG + "<bdi>" + esc(p) + '</bdi><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>'; }).join("") + "</div>"; }).join("") + "</div>";
+    dlg.showModal();
+  }
 
   /* ---------- rendering ---------- */
   var sel = {};
@@ -155,17 +176,17 @@
   function branchCards() {
     var box = $("#blist"); if (!box) return;
     box.innerHTML = branches().map(function (b, n) {
-      var phones = [b.phone, b.phone2].filter(Boolean);
+      var ps = phones(b);
       return '<div class="bc rv d' + n + '"><span class="ic">' + PIN_SVG + '</span><div><h3>' + esc(tx(b.name)) + '</h3><div class="w">' + esc(tx(b.where)) + "</div>" +
-        '<div class="ph">' + phones.map(function (p) { return '<a href="' + telLink(p) + '">' + esc(p) + "</a>"; }).join("") + "</div>" +
-        '<div class="acts"><a class="wa" target="_blank" rel="noopener" data-wa href="' + waLink(b, t("hi")) + '">' + WA_SVG + "WhatsApp</a>" +
-        '<a href="' + telLink(b.phone) + '">' + (lang === "ar" ? "اتصل" : "Call") + "</a>" +
+        '<div class="ph">' + ps.map(function (p) { return '<a href="' + telLink(p) + '">' + esc(p) + "</a>"; }).join("") + "</div>" +
+        '<div class="acts"><button class="wa" type="button" data-pick="' + esc(b.id) + '" data-msg="' + esc(t("hi")) + '">' + WA_SVG + "WhatsApp</button>" +
+        '<a href="' + telLink(ps[0]) + '">' + (lang === "ar" ? "اتصل" : "Call") + "</a>" +
         (b.map ? '<a target="_blank" rel="noopener" href="' + esc(b.map) + '">' + (lang === "ar" ? "الاتجاهات" : "Directions") + "</a>" : "") + "</div></div></div>";
     }).join("");
   }
   function fabPop() {
     var pop = $(".fab .pop"); if (!pop) return;
-    pop.innerHTML = branches().map(function (b) { return '<a target="_blank" rel="noopener" data-wa href="' + waLink(b, t("hi")) + '">' + esc(tx(b.name)) + "<small>" + esc(b.phone) + "</small></a>"; }).join("");
+    pop.innerHTML = branches().map(function (b) { return "<b>" + esc(tx(b.name)) + "</b><div>" + phones(b).map(function (p) { return '<a target="_blank" rel="noopener" data-wa href="' + waLink(p, t("hi")) + '"><bdi>' + esc(p) + "</bdi></a>"; }).join("") + "</div>"; }).join("");
   }
 
   /* ---------- order page ---------- */
@@ -199,7 +220,7 @@
     if (type === "delivery") msg.push(t("addr") + ": " + addr);
     var nt = f.elements["notes"].value.trim(); if (nt) msg.push(t("notes") + ": " + nt);
     track("order_sent", { branch: b.id, total: total() });
-    window.open(waLink(b, msg.join("\n")), "_blank");
+    pick([b], msg.join("\n"), true);
   }
 
   /* ---------- cart UI ---------- */
@@ -247,6 +268,7 @@
     if (e.target.closest(".mob a")) document.body.classList.remove("menu-open");
     if (e.target.closest(".fab .w")) { e.preventDefault(); $(".fab").classList.toggle("open"); return; }
     if (!e.target.closest(".fab")) { var fb = $(".fab"); if (fb) fb.classList.remove("open"); }
+    var pk = e.target.closest("[data-pick]"); if (pk) { var id = pk.getAttribute("data-pick"); pick(id ? branches().filter(function (b) { return b.id === id; }) : branches(), pk.getAttribute("data-msg"), !id); return; }
     if (e.target.closest("[data-wa]")) track("whatsapp_click", {});
     if (e.target.closest("a[href^='tel:']")) track("call_click", {});
   });

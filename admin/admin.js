@@ -298,11 +298,24 @@
       <div class="card sec"><h4>Delivery</h4>
         ${'deliveryFee' in I ? `<label class="f">Delivery fee (${CUR}) <small>leave empty if it depends on the area</small><input id="df" type="number" step="0.25" min="0" value="${I.deliveryFee ?? ''}"></label>` : ''}
         <label class="f">Delivery note <small>areas, timing, minimum order…</small></label><div class="grid2"><input id="dne" value="${esc(I.delivery.en)}" placeholder="We deliver all over Beirut in 30–45 min"><input id="dna" dir="rtl" value="${esc(I.delivery.ar)}" placeholder="عربي"></div></div>
-      ${I.branches && I.branches.some(b => 'phone' in b) ? `<div class="card sec"><h4>Branch phone / WhatsApp</h4>${I.branches.map((b, i) => 'phone' in b ? `<label class="f">${esc(b.name.en)}<input data-bp="${i}" inputmode="tel" value="${esc(b.phone)}"></label>` : '').join('')}<small class="mute">Used for the call buttons and WhatsApp orders of each branch.</small></div>` : ''}
+      ${C.multiPhone ? `<div class="card sec"><h4>WhatsApp numbers for orders</h4><p class="mute sm">When a customer sends an order, they choose one of these numbers. Add as many as you want for each branch.</p>${I.branches.map((b, i) => `<div class="nums" data-nums="${i}"><b>${esc(b.name.en)}</b>${(b.phones || [b.phone, b.phone2]).filter(Boolean).map(numRow).join('')}<button class="btn sm" type="button" data-addnum>+ Add number</button></div>`).join('')}</div>` : I.branches && I.branches.some(b => 'phone' in b) ? `<div class="card sec"><h4>Branch phone / WhatsApp</h4>${I.branches.map((b, i) => 'phone' in b ? `<label class="f">${esc(b.name.en)}<input data-bp="${i}" inputmode="tel" value="${esc(b.phone)}"></label>` : '').join('')}<small class="mute">Used for the call buttons and WhatsApp orders of each branch.</small></div>` : ''}
       ${I.branches && I.branches.some(b => 'open' in b) ? `<div class="card sec"><h4>Opening hours</h4>${I.branches.map((b, i) => 'open' in b ? `<div class="hours"><b>${esc(b.name.en)}</b>
         <select data-bo="${i}">${hrs(b.open)}</select><select data-bc="${i}">${hrs(b.close)}</select></div>` : '').join('')}<small class="mute">Open time · Close time. The “Open now” label on the site uses these.</small></div>` : ''}
       <button class="btn pri" id="isv">Save shop info</button>`;
+    m.querySelectorAll('[data-nums]').forEach(box => box.onclick = e => {
+      if (e.target.closest('[data-addnum]')) { e.target.closest('[data-addnum]').insertAdjacentHTML('beforebegin', numRow('')); const r = box.querySelectorAll('input'); r[r.length - 1].focus(); }
+      const d = e.target.closest('[data-delnum]'); if (d) d.parentNode.remove();
+    });
     $('#isv').onclick = () => {
+      /* check the branch numbers before saving anything */
+      const nums = {}; let bad = '';
+      m.querySelectorAll('[data-nums]').forEach(box => {
+        const i = box.dataset.nums, name = I.branches[i].name.en; nums[i] = [];
+        box.querySelectorAll('input').forEach(n => { const v = n.value.trim(), d = v.replace(/\D/g, '').replace(/^(00)?961/, '').replace(/^0/, ''), ok = !v || d.length >= 7 && d.length <= 12; n.classList.toggle('badn', !ok); if (!ok) bad = bad || `Check this ${name} number: ${v}`; else if (v && !nums[i].includes(v)) nums[i].push(v); });
+        if (!nums[i].length) bad = bad || `${name} needs at least one number.`;
+      });
+      if (bad) return toast(bad);
+      Object.keys(nums).forEach(i => { const b = I.branches[i]; b.phones = nums[i]; b.phone = nums[i][0]; b.phone2 = nums[i][1] || ''; });
       if ($('#wa')) { I.wa = $('#wa').value.replace(/\D/g, ''); I.phone = $('#ph').value.trim(); }
       I.insta = $('#ig').value.trim().replace(/^@/, '');
       I.announce = { on: $('#an').checked, en: $('#ane').value.trim(), ar: $('#ana').value.trim() };
@@ -316,6 +329,7 @@
       save('info');
     };
   }
+  const numRow = v => `<div class="numr"><input type="tel" inputmode="tel" value="${esc(v)}" placeholder="70 123456" aria-label="WhatsApp number"><button class="btn sm danger" type="button" data-delnum>Remove</button></div>`;
   const hrs = sel => Array.from({ length: 25 }, (_, h) => `<option value="${h}" ${+sel === h ? 'selected' : ''}>${h === 24 ? '12 AM (midnight)' : ((h % 12) || 12) + (h < 12 ? ' AM' : ' PM')}</option>`).join('');
 
   /* ---------- settings ---------- */

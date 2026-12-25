@@ -98,7 +98,7 @@
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return LIVE.money ? LIVE.money(n) : '$' + (+n).toFixed(+n % 1 ? 2 : 0); }
   function waNum() {
-    if (SITE === 'khawaja') { var d = String(window.KH.info.branches[0].phone).replace(/\D/g, ''); return d.length <= 8 ? '961' + d : d; }
+    if (SITE === 'khawaja') { var d = String((window.KH.info.branches[0].phones || [window.KH.info.branches[0].phone])[0]).replace(/\D/g, ''); return d.length <= 8 ? '961' + d : d; }
     return SITE === 'crepedor' ? window.CD.WA : SITE === 'opale' ? window.OPALE.phones.kaslik.wa : window.SB.wa;
   }
   function itemOk(id) {

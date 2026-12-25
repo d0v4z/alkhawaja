@@ -234,8 +234,8 @@ html[dir=rtl] .cat:hover .ar{transform:scaleX(-1) rotate(-45deg)}
 .bc .ph{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-weight:600;font-size:14px}
 .bc .ph a{color:var(--pu);direction:ltr;unicode-bidi:isolate}
 .bc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.bc .acts a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
-.bc .acts a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.bc .acts a,.bc .acts .wa{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.bc .acts .wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .bc .acts svg{width:16px;height:16px}
 
 /* footer */
@@ -351,3 +351,18 @@ html[lang=ar] .ph-top h1{letter-spacing:0;line-height:1.2}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.2)}70%{transform:scale(.94)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(max-width:560px){.line{flex-wrap:wrap;row-gap:8px}.line .n{flex:1 1 calc(100% - 70px)}.line .qty{margin-inline-start:68px}.line .p{margin-inline-start:auto}}
+
+/* pop-up: choose the WhatsApp number */
+.pick{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,460px);max-width:none;max-height:88vh;max-height:88dvh;padding:0;border:0;border-radius:28px 28px 0 0;background:#fff;color:var(--ink);overflow:auto;animation:pks .45s var(--e)}
+.pick::backdrop{background:rgba(30,10,34,.55);animation:pkf .3s}
+.pin{position:relative;padding:28px 22px max(24px,env(safe-area-inset-bottom))}
+.pick h2{font-size:26px;line-height:1.15;padding-inline-end:52px;text-wrap:balance}.pick p{margin-top:8px;color:var(--mu);font-size:15px;line-height:1.5}
+.px{position:absolute;top:18px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;transition:transform .2s}.px svg{width:18px}.px:active{transform:scale(.92)}
+.pb{margin-top:20px}.pb>b{display:block;font-size:15px;color:var(--pu)}
+.pb a{display:flex;align-items:center;gap:14px;min-height:64px;margin-top:8px;padding:0 18px;border-radius:18px;background:var(--bg2);font-weight:700;font-size:20px;animation:up .45s var(--e) backwards;animation-delay:calc(.08s + var(--i)*.06s);transition:background .2s,color .2s,transform .2s var(--e)}
+.pb a svg{width:28px;height:28px;flex:none;color:var(--wa);transition:color .2s}.pb a .go{width:20px;height:20px;margin-inline-start:auto;color:var(--mu)}html[dir=rtl] .pb a .go{transform:scaleX(-1)}
+@media(hover:hover){.pb a:hover{background:var(--wa);color:#fff;transform:translateY(-2px)}.pb a:hover svg{color:#fff}}.pb a:active{transform:scale(.98)}
+.pick.out{transform:translateY(100%);transition:transform .22s ease-in}.pick.out::backdrop{opacity:0;transition:opacity .22s}
+@keyframes pks{from{transform:translateY(100%)}}@keyframes pkf{from{opacity:0}}
+@media(min-width:700px){.pick{inset:0;margin:auto;height:fit-content;border-radius:28px;animation-name:pkc}.pin{padding:32px}.pick.out{transform:scale(.96);opacity:0;transition:transform .2s,opacity .2s}@keyframes pkc{from{transform:translateY(24px) scale(.97);opacity:0}}}
+.fab .pop>b{font-size:14px;color:var(--pu);padding:4px 4px 0}.fab .pop>div{display:flex;gap:6px}.fab .pop>div a{flex:1;justify-content:center;white-space:nowrap}
